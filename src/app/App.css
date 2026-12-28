@@ -5,8 +5,13 @@ nav.app-header-nav {
     padding: 16px 0;
 }
 
+.app-header-toggle {
+    display: none;
+}
+
 main {
     margin: 32px 0;
+    flex: 1;
 }
 
 .app-header-nav a {
@@ -23,4 +28,56 @@ main {
     text-decoration: underline;
     font-size: 15px;
     cursor: pointer;
+}
+
+.app-header-nav a.active {
+    font-weight: 600;
+    background: var(--muted);
+}
+
+.section-link {
+    padding: 4px 10px;
+    border-radius: 8px;
+}
+
+.section-link.active {
+    font-weight: 600;
+    background: var(--muted);
+}
+
+/* Small screens: the links collapse behind a menu button. */
+@media (max-width: 640px) {
+    .app-header {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .app-header-toggle {
+        display: inline-flex;
+        align-self: flex-end;
+        margin: 12px 0;
+        padding: 8px;
+        background: transparent;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        cursor: pointer;
+    }
+
+    nav.app-header-nav {
+        display: none;
+        flex-direction: column;
+        gap: 4px;
+        padding: 0 0 12px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    nav.app-header-nav.open {
+        display: flex;
+    }
+
+    nav.app-header-nav a,
+    nav.app-header-nav button {
+        padding: 10px 12px;
+        text-align: left;
+    }
 }

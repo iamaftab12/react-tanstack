@@ -9,6 +9,13 @@ const router = createRouter({
   routeTree,
 })
 
+// Gives Link, navigate and redirect type checking against the real routes.
+declare module '@tanstack/react-router' {
+  interface Register {
+    router: typeof router
+  }
+}
+
 
 function App() {
   return <RouterProvider router={router} />

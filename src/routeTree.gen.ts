@@ -10,13 +10,27 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthRouteImport } from './routes/_auth'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as ForbiddenRouteImport } from './routes/forbidden'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as AuthAdminRouteImport } from './routes/_auth/admin'
+import { Route as AuthUsersRouteImport } from './routes/_auth/users'
+import { Route as AuthAdminIndexRouteImport } from './routes/_auth/admin/index'
+import { Route as AuthAdminReportsRouteImport } from './routes/_auth/admin/reports'
+import { Route as AuthUsersIndexRouteImport } from './routes/_auth/users/index'
+import { Route as AuthUsersUserIdRouteImport } from './routes/_auth/users/$userId'
+import { Route as AuthUsersUserIdIndexRouteImport } from './routes/_auth/users/$userId/index'
+import { Route as AuthUsersUserIdActivityRouteImport } from './routes/_auth/users/$userId/activity'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/_auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -29,43 +43,153 @@ const DashboardRoute = DashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ForbiddenRoute = ForbiddenRouteImport.update({
+  id: '/forbidden',
+  path: '/forbidden',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthAdminRoute = AuthAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthUsersRoute = AuthUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AuthRoute,
+} as any)
+const AuthAdminIndexRoute = AuthAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthAdminRoute,
+} as any)
+const AuthAdminReportsRoute = AuthAdminReportsRouteImport.update({
+  id: '/reports',
+  path: '/reports',
+  getParentRoute: () => AuthAdminRoute,
+} as any)
+const AuthUsersIndexRoute = AuthUsersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthUsersRoute,
+} as any)
+const AuthUsersUserIdRoute = AuthUsersUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => AuthUsersRoute,
+} as any)
+const AuthUsersUserIdIndexRoute = AuthUsersUserIdIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthUsersUserIdRoute,
+} as any)
+const AuthUsersUserIdActivityRoute = AuthUsersUserIdActivityRouteImport.update({
+  id: '/activity',
+  path: '/activity',
+  getParentRoute: () => AuthUsersUserIdRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
+  '/forbidden': typeof ForbiddenRoute
   '/login': typeof LoginRoute
+  '/admin': typeof AuthAdminRouteWithChildren
+  '/users': typeof AuthUsersRouteWithChildren
+  '/admin/reports': typeof AuthAdminReportsRoute
+  '/users/$userId': typeof AuthUsersUserIdRouteWithChildren
+  '/admin/': typeof AuthAdminIndexRoute
+  '/users/': typeof AuthUsersIndexRoute
+  '/users/$userId/activity': typeof AuthUsersUserIdActivityRoute
+  '/users/$userId/': typeof AuthUsersUserIdIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
+  '/forbidden': typeof ForbiddenRoute
   '/login': typeof LoginRoute
+  '/admin/reports': typeof AuthAdminReportsRoute
+  '/admin': typeof AuthAdminIndexRoute
+  '/users': typeof AuthUsersIndexRoute
+  '/users/$userId/activity': typeof AuthUsersUserIdActivityRoute
+  '/users/$userId': typeof AuthUsersUserIdIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_auth': typeof AuthRouteWithChildren
   '/about': typeof AboutRoute
   '/dashboard': typeof DashboardRoute
+  '/forbidden': typeof ForbiddenRoute
   '/login': typeof LoginRoute
+  '/_auth/admin': typeof AuthAdminRouteWithChildren
+  '/_auth/users': typeof AuthUsersRouteWithChildren
+  '/_auth/admin/reports': typeof AuthAdminReportsRoute
+  '/_auth/users/$userId': typeof AuthUsersUserIdRouteWithChildren
+  '/_auth/admin/': typeof AuthAdminIndexRoute
+  '/_auth/users/': typeof AuthUsersIndexRoute
+  '/_auth/users/$userId/activity': typeof AuthUsersUserIdActivityRoute
+  '/_auth/users/$userId/': typeof AuthUsersUserIdIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/dashboard' | '/login'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/dashboard'
+    | '/forbidden'
+    | '/login'
+    | '/admin'
+    | '/users'
+    | '/admin/reports'
+    | '/users/$userId'
+    | '/admin/'
+    | '/users/'
+    | '/users/$userId/activity'
+    | '/users/$userId/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/dashboard' | '/login'
-  id: '__root__' | '/' | '/about' | '/dashboard' | '/login'
+  to:
+    | '/'
+    | '/about'
+    | '/dashboard'
+    | '/forbidden'
+    | '/login'
+    | '/admin/reports'
+    | '/admin'
+    | '/users'
+    | '/users/$userId/activity'
+    | '/users/$userId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_auth'
+    | '/about'
+    | '/dashboard'
+    | '/forbidden'
+    | '/login'
+    | '/_auth/admin'
+    | '/_auth/users'
+    | '/_auth/admin/reports'
+    | '/_auth/users/$userId'
+    | '/_auth/admin/'
+    | '/_auth/users/'
+    | '/_auth/users/$userId/activity'
+    | '/_auth/users/$userId/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthRoute: typeof AuthRouteWithChildren
   AboutRoute: typeof AboutRoute
   DashboardRoute: typeof DashboardRoute
+  ForbiddenRoute: typeof ForbiddenRoute
   LoginRoute: typeof LoginRoute
 }
 
@@ -76,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_auth': {
+      id: '/_auth'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -92,6 +223,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DashboardRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/forbidden': {
+      id: '/forbidden'
+      path: '/forbidden'
+      fullPath: '/forbidden'
+      preLoaderRoute: typeof ForbiddenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
@@ -99,13 +237,125 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_auth/admin': {
+      id: '/_auth/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthAdminRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/users': {
+      id: '/_auth/users'
+      path: '/users'
+      fullPath: '/users'
+      preLoaderRoute: typeof AuthUsersRouteImport
+      parentRoute: typeof AuthRoute
+    }
+    '/_auth/admin/': {
+      id: '/_auth/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthAdminIndexRouteImport
+      parentRoute: typeof AuthAdminRoute
+    }
+    '/_auth/admin/reports': {
+      id: '/_auth/admin/reports'
+      path: '/reports'
+      fullPath: '/admin/reports'
+      preLoaderRoute: typeof AuthAdminReportsRouteImport
+      parentRoute: typeof AuthAdminRoute
+    }
+    '/_auth/users/': {
+      id: '/_auth/users/'
+      path: '/'
+      fullPath: '/users/'
+      preLoaderRoute: typeof AuthUsersIndexRouteImport
+      parentRoute: typeof AuthUsersRoute
+    }
+    '/_auth/users/$userId': {
+      id: '/_auth/users/$userId'
+      path: '/$userId'
+      fullPath: '/users/$userId'
+      preLoaderRoute: typeof AuthUsersUserIdRouteImport
+      parentRoute: typeof AuthUsersRoute
+    }
+    '/_auth/users/$userId/': {
+      id: '/_auth/users/$userId/'
+      path: '/'
+      fullPath: '/users/$userId/'
+      preLoaderRoute: typeof AuthUsersUserIdIndexRouteImport
+      parentRoute: typeof AuthUsersUserIdRoute
+    }
+    '/_auth/users/$userId/activity': {
+      id: '/_auth/users/$userId/activity'
+      path: '/activity'
+      fullPath: '/users/$userId/activity'
+      preLoaderRoute: typeof AuthUsersUserIdActivityRouteImport
+      parentRoute: typeof AuthUsersUserIdRoute
+    }
   }
 }
 
+interface AuthAdminRouteChildren {
+  AuthAdminReportsRoute: typeof AuthAdminReportsRoute
+  AuthAdminIndexRoute: typeof AuthAdminIndexRoute
+}
+
+const AuthAdminRouteChildren: AuthAdminRouteChildren = {
+  AuthAdminReportsRoute: AuthAdminReportsRoute,
+  AuthAdminIndexRoute: AuthAdminIndexRoute,
+}
+
+const AuthAdminRouteWithChildren = AuthAdminRoute._addFileChildren(
+  AuthAdminRouteChildren,
+)
+
+interface AuthUsersUserIdRouteChildren {
+  AuthUsersUserIdActivityRoute: typeof AuthUsersUserIdActivityRoute
+  AuthUsersUserIdIndexRoute: typeof AuthUsersUserIdIndexRoute
+}
+
+const AuthUsersUserIdRouteChildren: AuthUsersUserIdRouteChildren = {
+  AuthUsersUserIdActivityRoute: AuthUsersUserIdActivityRoute,
+  AuthUsersUserIdIndexRoute: AuthUsersUserIdIndexRoute,
+}
+
+const AuthUsersUserIdRouteWithChildren = AuthUsersUserIdRoute._addFileChildren(
+  AuthUsersUserIdRouteChildren,
+)
+
+interface AuthUsersRouteChildren {
+  AuthUsersUserIdRoute: typeof AuthUsersUserIdRouteWithChildren
+  AuthUsersIndexRoute: typeof AuthUsersIndexRoute
+}
+
+const AuthUsersRouteChildren: AuthUsersRouteChildren = {
+  AuthUsersUserIdRoute: AuthUsersUserIdRouteWithChildren,
+  AuthUsersIndexRoute: AuthUsersIndexRoute,
+}
+
+const AuthUsersRouteWithChildren = AuthUsersRoute._addFileChildren(
+  AuthUsersRouteChildren,
+)
+
+interface AuthRouteChildren {
+  AuthAdminRoute: typeof AuthAdminRouteWithChildren
+  AuthUsersRoute: typeof AuthUsersRouteWithChildren
+}
+
+const AuthRouteChildren: AuthRouteChildren = {
+  AuthAdminRoute: AuthAdminRouteWithChildren,
+  AuthUsersRoute: AuthUsersRouteWithChildren,
+}
+
+const AuthRouteWithChildren = AuthRoute._addFileChildren(AuthRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthRoute: AuthRouteWithChildren,
   AboutRoute: AboutRoute,
   DashboardRoute: DashboardRoute,
+  ForbiddenRoute: ForbiddenRoute,
   LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
